@@ -1,0 +1,23 @@
+$ python src/run.py release --candidate release/bundles/v2.yaml
+baseline : n=20 (chấm 20, coverage 100.0%) | score 76.7% [cat 90.0%, pri 65.0%, esc 75.0%] | json_valid 100.0% | tool_err 0.0% | p95 1074 ms | cost/item $0.000064
+candidate: n=20 (chấm 20, coverage 100.0%) | score 88.3% [cat 90.0%, pri 85.0%, esc 90.0%] | json_valid 100.0% | tool_err 0.0% | p95 1128 ms | cost/item $0.000085
+
+GATE (gate-v1): PASS
+  [OK ] json_valid_rate          1.0000 >= 0.95
+  [OK ] tool_error_rate          0.0000 <= 0.05
+  [OK ] score_drop              -0.1167 <= 0.02
+  [OK ] p95_latency_ratio        1.0510 <= 1.3
+  [OK ] cost_ratio               1.3281 <= 2.0
+
+=> PROMOTED | release rel-1aa34826d4 | candidate v2 | production hiện tại: v2
+   evidence: {'baseline': 'submission/reports/rel-1aa34826d4-baseline.json', 'candidate': 'submission/reports/rel-1aa34826d4-candidate.json', 'gate': 'submission/reports/rel-1aa34826d4-gate.json'}
+exit code: 0
+
+$ python src/run.py status
+production -> v2 sha256:36b0524a4ca9ba57 (release/bundles/v2.yaml)
+  v1 sha256:417e8368e80dc27a logix-mini release/bundles/v1.yaml | v1 baseline production
+  v2 sha256:36b0524a4ca9ba57 logix-mini release/bundles/v2.yaml | v2: thêm luật priority P1/P2/P3 (field yếu nhất ở baseline v1: 65%) và luật escalate gắn với P1 <- production
+
+Audit gần nhất:
+  2026-12-12T09:40:37+00:00 rel-a10517691f INCONCLUSIVE paused             v2 -> production v1
+  2026-12-12T09:40:51+00:00 rel-1aa34826d4 PASS         promoted           v2 -> production v2
