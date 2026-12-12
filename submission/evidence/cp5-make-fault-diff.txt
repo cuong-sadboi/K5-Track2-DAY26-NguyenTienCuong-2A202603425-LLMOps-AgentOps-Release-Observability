@@ -1,0 +1,10 @@
+$ python src/run.py make-fault
+Đã tạo release/bundles/v3-hotfix.yaml từ production v2.
+Commit message của đồng nghiệp: "Câu trả lời tự nhiên, bớt máy móc cho đội CSKH"  ->  digest sha256:04a634258bcf25d9
+
+$ python src/run.py diff --a release/bundles/v2.yaml --b release/bundles/v3-hotfix.yaml
+v2.yaml sha256:36b0524a4ca9ba57  vs  v3-hotfix.yaml sha256:04a634258bcf25d9
+Trường pinned khác nhau: ['params']
+  params:
+    - {"temperature": 0.2, "max_tokens": 256}
+    + {"temperature": 1.0, "max_tokens": 256}

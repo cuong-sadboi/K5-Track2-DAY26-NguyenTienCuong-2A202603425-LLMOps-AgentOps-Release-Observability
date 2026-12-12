@@ -1,0 +1,13 @@
+$ python src/run.py drift
+category      của bạn   cao điểm
+  giao_tre       45.0%    57.5%
+  hang_hong      30.0%     5.0%
+  sai_dia_chi     5.0%    17.5%
+  hoan_tien      10.0%    10.0%
+  khac           10.0%    10.0%
+PSI = 0.6352 -> drift
+
+$ python src/run.py eval --label production --dataset peak --out submission/reports/eval-v2-peak.json
+v2.yaml [sha256:36b0524a4ca9ba57] dataset ds-eeaae4ed9a
+  n=20 (chấm 20, coverage 100.0%) | score 93.3% [cat 90.0%, pri 90.0%, esc 100.0%] | json_valid 100.0% | tool_err 0.0% | p95 1138 ms | cost/item $0.000085
+  report: submission\reports\eval-v2-peak.json

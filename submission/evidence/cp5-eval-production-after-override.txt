@@ -1,0 +1,6 @@
+# 2026-12-12 09:43:26 UTC — quan sát production sau override
+$ python src/run.py eval --label production
+v3-hotfix.yaml [sha256:04a634258bcf25d9] dataset ds-384c845562
+  n=20 (chấm 20, coverage 100.0%) | score 76.7% [cat 75.0%, pri 75.0%, esc 80.0%] | json_valid 100.0% | tool_err 0.0% | p95 1128 ms | cost/item $0.000085
+  report: C:\Users\Admin\Desktop\K5-Track2-DAY26-NguyenTienCuong-2A202603425-LLMOps-AgentOps-Release-Observability\submission\reports\eval-v3-hotfix-04a63425.json
+exit code: 0

@@ -1,0 +1,18 @@
+# 2026-12-12 09:43:34 UTC
+$ python src/run.py rollback --to-version 2 --reason "Regression sau override: score production 88.3% -> 76.7%, category 90->75%, priority 85->75%, escalate 90->80% (ds-384c845562)" --ticket INC-1212
+Đã rollback: production -> v2 (release rel-39c276d1e0)
+exit code: 0
+thời gian chạy lệnh rollback: 5.5599 giây
+
+$ python src/run.py status
+production -> v2 sha256:36b0524a4ca9ba57 (release/bundles/v2.yaml)
+  v1 sha256:417e8368e80dc27a logix-mini release/bundles/v1.yaml | v1 baseline production
+  v2 sha256:36b0524a4ca9ba57 logix-mini release/bundles/v2.yaml | v2: thêm luật priority P1/P2/P3 (field yếu nhất ở baseline v1: 65%) và luật escalate gắn với P1 <- production
+  v3 sha256:04a634258bcf25d9 logix-mini release/bundles/v3-hotfix.yaml | Câu trả lời tự nhiên, bớt máy móc cho đội CSKH
+
+Audit gần nhất:
+  2026-12-12T09:40:37+00:00 rel-a10517691f INCONCLUSIVE paused             v2 -> production v1
+  2026-12-12T09:40:51+00:00 rel-1aa34826d4 PASS         promoted           v2 -> production v2
+  2026-12-12T09:43:04+00:00 rel-3f4d4f0b74 FAIL         blocked            v3 -> production v2
+  2026-12-12T09:43:16+00:00 rel-6d7afde480 FAIL         override-promoted  v3 -> production v3
+  2026-12-12T09:43:39+00:00 rel-39c276d1e0 ROLLBACK     rolled-back        v2 -> production v2

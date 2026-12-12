@@ -1,0 +1,16 @@
+# 2026-12-12 09:43:04 UTC
+$ python src/run.py release --candidate release/bundles/v3-hotfix.yaml --override emergency-promotion-v1 --reason "Sales yêu cầu phát hành ngay tối nay cho đội CSKH; chấp nhận rủi ro, theo dõi production và rollback nếu có regression" --ticket INC-1212
+baseline : n=20 (chấm 20, coverage 100.0%) | score 88.3% [cat 90.0%, pri 85.0%, esc 90.0%] | json_valid 100.0% | tool_err 0.0% | p95 1128 ms | cost/item $0.000085
+candidate: n=20 (chấm 20, coverage 100.0%) | score 76.7% [cat 75.0%, pri 75.0%, esc 80.0%] | json_valid 100.0% | tool_err 0.0% | p95 1128 ms | cost/item $0.000085
+
+GATE (gate-v1): FAIL
+  [OK ] json_valid_rate          1.0000 >= 0.95
+  [OK ] tool_error_rate          0.0000 <= 0.05
+  [X  ] score_drop               0.1167 <= 0.02
+  [OK ] p95_latency_ratio        1.0000 <= 1.3
+  [OK ] cost_ratio               1.0000 <= 2.0
+  - score_drop = 0.1167 không đạt (cần <= 0.02)
+
+=> OVERRIDE-PROMOTED | release rel-6d7afde480 | candidate v3 | production hiện tại: v3
+   evidence: {'baseline': 'submission/reports/rel-6d7afde480-baseline.json', 'candidate': 'submission/reports/rel-6d7afde480-candidate.json', 'gate': 'submission/reports/rel-6d7afde480-gate.json'}
+exit code: 0
