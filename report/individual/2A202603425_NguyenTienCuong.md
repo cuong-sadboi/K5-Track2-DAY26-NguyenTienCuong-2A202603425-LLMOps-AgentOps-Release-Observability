@@ -1,17 +1,15 @@
-# Báo cáo cá nhân · Day26 Release gate — HoVaTen-MSSV
-
-Đổi tên file theo quy tắc `MSSV_HoTen.md`, ví dụ `20241234_NguyenVanAn.md`.
+# Báo cáo cá nhân · Day26 Release gate — NguyenTienCuong-2A202603425
 
 > Mọi nhận định phải dẫn bằng chứng của chính bạn: trace id, version/digest, metric trong report, dòng audit. Không đưa key hay dữ liệu cá nhân thật vào báo cáo.
 
 ## 1. Thông tin
 
-- Họ tên:
-- MSSV (trùng `student.yaml`):
+- Họ tên: Nguyen Tien Cuong
+- MSSV (trùng `student.yaml`): 2A202603425
 - Email:
-- Link repository:
-- Dataset version (in ra khi chạy `eval`):
-- Hệ điều hành / Python:
+- Link repository: https://github.com/cuong-sadboi/K5-Track2-DAY26-NguyenTienCuong-2A202603425-LLMOps-AgentOps-Release-Observability
+- Dataset version (in ra khi chạy `eval`): `ds-384c845562` (20 ticket, bộ `main`)
+- Hệ điều hành / Python: Windows 11 Home / Python 3.11.9
 
 ## 2. CP1 — Trace agent ADK
 

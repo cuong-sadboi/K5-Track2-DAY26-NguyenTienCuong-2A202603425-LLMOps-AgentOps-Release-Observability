@@ -59,5 +59,54 @@ def decide(baseline: dict, candidate: dict, policy: dict) -> dict:
     Lưu ý: "score_drop" so với baseline chứ không so với một ngưỡng tuyệt đối, để bắt được trường hợp
     "tụt vài điểm nhưng vẫn trên ngưỡng" (slide §3, eval gate trong thực tế).
     """
-    # TODO CP3: hoàn thành hàm này. Dùng hàm check() ở trên để tạo từng check.
-    raise NotImplementedError("TODO CP3: decide")
+    policy_version = policy.get("policy_version")
+
+    # 1. Bằng chứng: thiếu bất kỳ điều kiện nào -> INCONCLUSIVE, trả về ngay (ưu tiên hơn FAIL),
+    #    không tính check nào để tránh so sánh với None hoặc chia cho 0.
+    missing = _evidence_problems(baseline, candidate, policy)
+    if missing:
+        return {"decision": "INCONCLUSIVE", "policy_version": policy_version, "checks": [], "reasons": missing}
+
+    # 2. Đủ bằng chứng: tính ĐỦ cả 5 check, không dừng ở check hỏng đầu tiên.
+    absolute, relative = policy["absolute"], policy["relative"]
+    checks = [
+        check("json_valid_rate", candidate["json_valid_rate"], ">=", absolute["json_valid_rate_min"]),
+        check("tool_error_rate", candidate["tool_error_rate"], "<=", absolute["tool_error_rate_max"]),
+        check("score_drop", baseline["score"] - candidate["score"], "<=", relative["score_drop_max"]),
+        check("p95_latency_ratio", candidate["p95_latency_ms"] / baseline["p95_latency_ms"], "<=",
+              relative["p95_latency_ratio_max"]),
+        check("cost_ratio", candidate["cost_per_item_usd"] / baseline["cost_per_item_usd"], "<=",
+              relative["cost_ratio_max"]),
+    ]
+
+    # 3. Mỗi check hỏng đúng một dòng lý do.
+    reasons = [f"{c['name']} = {_fmt(c['value'])} không đạt (cần {c['op']} {c['threshold']})"
+               for c in checks if not c["ok"]]
+    return {"decision": "FAIL" if reasons else "PASS", "policy_version": policy_version,
+            "checks": checks, "reasons": reasons}
+
+
+def _evidence_problems(baseline: dict, candidate: dict, policy: dict) -> list[str]:
+    """Liệt kê mọi lý do khiến chưa đủ bằng chứng (rỗng = đủ bằng chứng)."""
+    problems = []
+    for label, metrics in (("baseline", baseline), ("candidate", candidate)):
+        metrics = metrics or {}
+        absent = [key for key in REQUIRED_METRICS if metrics.get(key) is None]
+        if absent:
+            problems.append(f"{label}: thiếu metric {', '.join(absent)}")
+        n, coverage = metrics.get("n"), metrics.get("judge_coverage")
+        if n is not None and n < policy["min_samples"]:
+            problems.append(f"{label}: n = {n} < min_samples = {policy['min_samples']}")
+        if coverage is not None and coverage < policy["min_judge_coverage"] - EPS:
+            problems.append(f"{label}: judge_coverage = {_fmt(coverage)} < min_judge_coverage = "
+                            f"{policy['min_judge_coverage']}")
+    # Mẫu số của hai tỉ lệ p95/cost phải dương.
+    for key in ("p95_latency_ms", "cost_per_item_usd"):
+        value = (baseline or {}).get(key)
+        if value is not None and value <= 0:
+            problems.append(f"baseline: {key} = {value} phải > 0 để tính tỉ lệ")
+    return problems
+
+
+def _fmt(value) -> str:
+    return f"{value:.4f}" if isinstance(value, float) else str(value)

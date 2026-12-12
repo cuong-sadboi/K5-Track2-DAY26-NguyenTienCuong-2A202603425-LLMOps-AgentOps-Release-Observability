@@ -1,0 +1,21 @@
+# 2026-12-12 16:34 GMT+7 — gemini-3.5-flash trả 503 UNAVAILABLE (high demand) -> chạy với GEMINI_MODEL=gemini-3.5-flash-lite
+$ GEMINI_MODEL=gemini-3.5-flash-lite python src/part1_adk_tracing.py
+Langfuse client is authenticated and ready!
+
+=== Part 1: Google ADK + Langfuse ===
+
+--- Example 1: Hello world agent with a tool call ---
+Hello Langfuse 👋
+
+--- Example 2: Named and filterable traces ---
+Hello Langfuse 👋
+
+--- Example 3: Multi-agent pipeline with Workflow ---
+[researcher] * Langfuse is an open-source LLM engineering platform designed to help developers debug, analyze, and iterate on their generative AI applications.
+* It provides comprehensive tooling for prompt management, cost tracking, latency monitoring, and user feedback integration.
+[writer] Langfuse is a friendly, open-source LLM engineering platform that helps you build better generative AI apps with robust tools for prompt management, cost and latency tracking, debugging, and user feedback integration.
+
+--- Example 4: Score traces with user feedback ---
+Hello Langfuse 👋
+Scored trace_id: a7d445eac44fe97ed345ce678344206b
+exit code: 0

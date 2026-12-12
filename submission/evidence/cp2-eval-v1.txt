@@ -1,0 +1,3 @@
+v1.yaml [sha256:417e8368e80dc27a] dataset ds-384c845562
+  n=20 (chấm 20, coverage 100.0%) | score 76.7% [cat 90.0%, pri 65.0%, esc 75.0%] | json_valid 100.0% | tool_err 0.0% | p95 1074 ms | cost/item $0.000064
+  report: C:\Users\Admin\Desktop\K5-Track2-DAY26-NguyenTienCuong-2A202603425-LLMOps-AgentOps-Release-Observability\submission\reports\eval-v1-417e8368.json
